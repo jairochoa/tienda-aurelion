@@ -16,6 +16,7 @@ PATH_CONTENIDO = CWD / "contenido"
 PATH_ASSETS = CWD / "assets"
 
 # Definimos las rutas a nuestros archivos markdown
+WHOLE_MD = PATH_CONTENIDO / "0_whole_info.md"
 PROYECTO_MD = PATH_CONTENIDO / "1_proyecto.md"
 DATASET_MD = PATH_CONTENIDO / "2_dataset.md"
 INFO_MD = PATH_CONTENIDO / "3_informacion.md"
@@ -49,7 +50,7 @@ def leer_contenido_seccion(filepath: Path, seccion: str) -> str:
 # --- INTERFAZ DE USUARIO (UI) ---
 
 st.title("📄 Tienda Aurelion")
-st.title("Visor interacctivo del proyecto / Sprint 1")
+st.title("Visor interactivo del proyecto / Sprint 1")
 st.write("Utiliza el menú de la izquierda para navegar por las diferentes secciones del proyecto.")
 
 # Creamos la barra lateral para la navegación
@@ -58,11 +59,12 @@ st.sidebar.header("Menú de Navegación")
 # Diccionario para mapear opciones del menú a los archivos y secciones
 # Esto hace el código más limpio y fácil de mantener
 opciones_principales = {
-    "Tema": (PROYECTO_MD, "Tema"),
-    "Problema": (PROYECTO_MD, "Problema"),
-    "Solución": (PROYECTO_MD, "Solución"),
+    "Tema": (WHOLE_MD, "Tema"),
+    "Problema": (WHOLE_MD, "Problema"),
+    "Solución": (WHOLE_MD, "Solución"),
     "Dataset": "submenu", # Marcador para un submenú
-    "Información": "submenu" # Marcador para un submenú
+    "Información": "submenu", # Marcador para un submenú
+    "Instrucciones": (WHOLE_MD, "Instrucciones")
 }
 
 # Creamos el selector principal en la barra lateral
@@ -85,20 +87,20 @@ if valor != "submenu":
 # Lógica para el submenú de "Dataset"
 elif opcion_elegida == "Dataset":
     st.header("📊 Información del Dataset")
-    opciones_dataset = ["Fuente", "Definición", "Estructura", "Tipos y escala de las variables"]
+    opciones_dataset = ["Fuente", "Definición", "Estructura", "Tipo de datos y escala"]
     sub_opcion = st.selectbox("Elige qué deseas saber sobre el dataset:", options=opciones_dataset)
     
-    contenido = leer_contenido_seccion(DATASET_MD, sub_opcion)
+    contenido = leer_contenido_seccion(WHOLE_MD, sub_opcion)
     st.markdown(contenido)
 
 # Lógica para el submenú de "Información"
 elif opcion_elegida == "Información":
     st.header("⚙️ Información del Programa")
-    opciones_info = ["Pasos", "Pseudocódigo", "Diagrama"]
+    opciones_info = ["Pasos", "Pseudocódigo", "Diagrama", "Programa en Python"]
     sub_opcion = st.selectbox("Elige qué información del programa deseas ver:", options=opciones_info)
 
     if sub_opcion != "Diagrama":
-        contenido = leer_contenido_seccion(INFO_MD, sub_opcion)
+        contenido = leer_contenido_seccion(WHOLE_MD, sub_opcion)
         st.markdown(contenido)
     else:
         # Mostramos la sección de texto y la imagen del diagrama
