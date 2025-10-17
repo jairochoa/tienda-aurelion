@@ -20,7 +20,7 @@ WHOLE_MD = PATH_CONTENIDO / "0_whole_info.md"
 PROYECTO_MD = PATH_CONTENIDO / "1_proyecto.md"
 DATASET_MD = PATH_CONTENIDO / "2_dataset.md"
 INFO_MD = PATH_CONTENIDO / "3_informacion.md"
-DIAGRAMA_IMG = PATH_ASSETS / "diagrama_flujo.png"
+DIAGRAMA_IMG = PATH_ASSETS / "diagrama_flujo.jpg"
 
 # --- FUNCIÓN AUXILIAR PARA LEER EL CONTENIDO ---
 def leer_contenido_seccion(filepath: Path, seccion: str) -> str:
@@ -96,7 +96,7 @@ elif opcion_elegida == "Dataset":
 # Lógica para el submenú de "Información"
 elif opcion_elegida == "Información":
     st.header("⚙️ Información del Programa")
-    opciones_info = ["Pasos", "Pseudocódigo", "Diagrama", "Programa en Python"]
+    opciones_info = ["Pseudocódigo", "Diagrama", "Programa en Python", "Sugerencias y mejoras aplicadas con Copilot"]
     sub_opcion = st.selectbox("Elige qué información del programa deseas ver:", options=opciones_info)
 
     if sub_opcion != "Diagrama":
