@@ -16,10 +16,7 @@ PATH_CONTENIDO = CWD / "contenido"
 PATH_ASSETS = CWD / "assets"
 
 # Definimos las rutas a nuestros archivos markdown
-WHOLE_MD = PATH_CONTENIDO / "0_whole_info.md"
-PROYECTO_MD = PATH_CONTENIDO / "1_proyecto.md"
-DATASET_MD = PATH_CONTENIDO / "2_dataset.md"
-INFO_MD = PATH_CONTENIDO / "3_informacion.md"
+WHOLE_MD = PATH_CONTENIDO / "descripcion.md"
 DIAGRAMA_IMG = PATH_ASSETS / "diagrama_flujo.jpg"
 
 # --- FUNCIÓN AUXILIAR PARA LEER EL CONTENIDO ---
@@ -87,7 +84,7 @@ if valor != "submenu":
 # Lógica para el submenú de "Dataset"
 elif opcion_elegida == "Dataset":
     st.header("📊 Información del Dataset")
-    opciones_dataset = ["Fuente", "Definición", "Estructura", "Tipo de datos y escala"]
+    opciones_dataset = ["Definición", "Estructura", "Tipo de datos y escala"]
     sub_opcion = st.selectbox("Elige qué deseas saber sobre el dataset:", options=opciones_dataset)
     
     contenido = leer_contenido_seccion(WHOLE_MD, sub_opcion)

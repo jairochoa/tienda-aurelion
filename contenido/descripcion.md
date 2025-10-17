@@ -28,9 +28,6 @@ Se propone el desarrollo de una solución analítica que utilice técnicas de ma
 
 Este documento guía paso a paso el proceso de análisis, modelado y simulación, facilitando la toma de decisiones basada en datos y modelos predictivos.
 
-
-# Fuentes de datos
-
 ## Definición
 
 Los datos provienen de un conjunto de 4 archivos en formato Excel, que simulan una base de datos comercial con información de clientes, productos y transacciones de venta durante el año 2024. Los archivos en cuestión son:
@@ -101,8 +98,6 @@ La estructura y volumetría de las tablas es la siguiente:
 | importe         | Numérico (`int64`) | Razón        | Total de la venta (precio_unitario × cantidad). |
 
 ---
-
-# Pseudocódigo
 
 ## Pseudocódigo
 
@@ -208,7 +203,6 @@ FinFunción
 ![Descripción de la imagen](../assets/diagrama_flujo.jpg)
 
 ## Programa en Python
-
 
 ```
 import streamlit as st
@@ -409,4 +403,3 @@ Para poder ejecutar el proyecto en local siga los siguientes pasos:
 6. Instale las dependencias ejecutando el comando: ``` pip install -r requirements.txt ```
 7. Al finalizar la instalación de las librerias, ejecute el programa de python en la terminal mediante el comando: ```streamlit run app.py```
 8. Luego en la salida de la terminal haga _Ctrl + click_ en la url del localhost donde corre la aplicación de streamlit. Esto abrirá una ventana del navegador donde podrá navegar por las secciones de este documento.
-
